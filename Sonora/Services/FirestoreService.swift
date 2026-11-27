@@ -37,7 +37,11 @@ class FirestoreService: ObservableObject {
                 }
 
                 self.songs = documents.compactMap { doc -> Song? in
-                    try? doc.data(as: Song.self)
+                    var song = try? doc.data(as: Song.self)
+                    if song != nil && song?.id == nil {
+                        song?.id = doc.documentID
+                    }
+                    return song
                 }
             }
     }
