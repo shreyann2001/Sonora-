@@ -70,7 +70,7 @@ struct MiniPlayerView: View {
 
                 // Hairline Progress Indicator at Bottom
                 GeometryReader { geo in
-                    let progress = playerService.duration > 0 ? (playerService.currentTime / playerService.duration) : 0
+                    let progress = playerService.duration > 0 ? (playerService.currentTime / playerService.duration) : 0.0
                     ZStack(alignment: .leading) {
                         Rectangle()
                             .fill(Color.secondary.opacity(0.15))

@@ -136,7 +136,7 @@ struct NowPlayingView: View {
                             Spacer()
 
                             let remaining = playerService.duration - (isDraggingSlider ? sliderValue : playerService.currentTime)
-                            Text("-\(formatTime(max(0, remaining)))")
+                            Text("-\(formatTime(max(0.0, remaining)))")
                                 .font(.system(size: 12, weight: .medium, design: .rounded))
                                 .foregroundColor(.secondary)
                         }
@@ -223,7 +223,8 @@ struct CustomSlider: View {
 
     var body: some View {
         GeometryReader { geo in
-            let progress = max(0, min(1, (value - range.lowerBound) / (range.upperBound - range.lowerBound)))
+            let rawProgress = (range.upperBound > range.lowerBound) ? ((value - range.lowerBound) / (range.upperBound - range.lowerBound)) : 0.0
+            let progress = max(0.0, min(1.0, rawProgress))
 
             ZStack(alignment: .leading) {
                 // Background Track
@@ -241,8 +242,8 @@ struct CustomSlider: View {
                 DragGesture(minimumDistance: 0)
                     .onChanged { gesture in
                         onEditingChanged(true)
-                        let newProgress = max(0, min(1, gesture.location.x / geo.size.width))
-                        value = range.lowerBound + Double(newProgress) * (range.upperBound - range.lowerBound)
+                        let ratio = max(0.0, min(1.0, Double(gesture.location.x / geo.size.width)))
+                        value = range.lowerBound + ratio * (range.upperBound - range.lowerBound)
                     }
                     .onEnded { _ in
                         onEditingChanged(false)
@@ -255,6 +256,8 @@ struct CustomSlider: View {
 
 // Native iOS Volume View wrapper
 struct MPVolumeViewWrapper: UIViewRepresentable {
+    typealias UIViewType = MPVolumeView
+
     func makeUIView(context: Context) -> MPVolumeView {
         let volumeView = MPVolumeView(frame: .zero)
         volumeView.showsRouteButton = false

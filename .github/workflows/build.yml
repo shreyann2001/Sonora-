@@ -25,6 +25,7 @@ jobs:
 
       - name: Build Archive (Unsigned)
         run: |
+          set -o pipefail
           xcodebuild -project Sonora.xcodeproj \
             -scheme Sonora \
             -configuration Release \
@@ -33,7 +34,11 @@ jobs:
             -archivePath build/Sonora.xcarchive \
             CODE_SIGNING_ALLOWED=NO \
             CODE_SIGNING_REQUIRED=NO \
-            archive
+            archive 2>&1 | tee xcodebuild.log || {
+              echo "=== BUILD ERRORS FOUND ==="
+              grep -E "error:" xcodebuild.log || tail -n 50 xcodebuild.log
+              exit 1
+            }
 
       - name: Package into IPA
         run: |
