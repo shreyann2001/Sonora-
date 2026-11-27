@@ -199,7 +199,7 @@ class AudioPlayerService: ObservableObject {
             return .success
         }
 
-        commandCenter.togglePlayPauseMusicCommand.addTarget { [weak self] _ in
+        commandCenter.togglePlayPauseCommand.addTarget { [weak self] _ in
             self?.togglePlayPause()
             return .success
         }
