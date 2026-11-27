@@ -8,14 +8,11 @@ on:
 jobs:
   build:
     name: Build IPA on Cloud macOS
-    runs-on: macos-13
+    runs-on: macos-latest
 
     steps:
       - name: Checkout Code
         uses: actions/checkout@v4
-
-      - name: Select Xcode
-        run: sudo xcode-select -s /Applications/Xcode_15.2.app || true
 
       - name: Install XcodeGen
         run: brew install xcodegen
