@@ -23,6 +23,9 @@ jobs:
       - name: Generate Xcode Project
         run: xcodegen generate
 
+      - name: Resolve Swift Packages
+        run: xcodebuild -project Sonora.xcodeproj -scheme Sonora -resolvePackageDependencies
+
       - name: Build Archive (Unsigned)
         run: |
           xcodebuild -project Sonora.xcodeproj \
