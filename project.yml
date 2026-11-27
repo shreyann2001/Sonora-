@@ -24,8 +24,6 @@ targets:
     dependencies:
       - package: Firebase
         product: FirebaseFirestore
-      - package: Firebase
-        product: FirebaseCore
     info:
       path: Sonora/Info.plist
     settings:
