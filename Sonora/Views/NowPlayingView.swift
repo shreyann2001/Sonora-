@@ -23,7 +23,7 @@ struct NowPlayingView: View {
                             .opacity(0.4)
                             .ignoresSafeArea()
                     } else {
-                        Color(.systemBackground).ignoresSafeArea()
+                        Color(uiColor: .systemBackground).ignoresSafeArea()
                     }
                 }
 
@@ -119,7 +119,7 @@ struct NowPlayingView: View {
                                     sliderValue = newValue
                                 }
                             ),
-                            range: 0...(playerService.duration > 0 ? playerService.duration : 1),
+                            range: 0.0 ... (playerService.duration > 0 ? playerService.duration : 1.0),
                             onEditingChanged: { editing in
                                 isDraggingSlider = editing
                                 if !editing {

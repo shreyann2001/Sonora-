@@ -19,7 +19,7 @@ struct LibraryView: View {
                         Divider().padding(.leading, 48)
                         LibraryRow(icon: "music.note", title: "Songs")
                     }
-                    .background(Color(.secondarySystemGroupedBackground))
+                    .background(Color(uiColor: .secondarySystemGroupedBackground))
                     .cornerRadius(12)
                     .padding(.horizontal)
 
@@ -69,7 +69,7 @@ struct LibraryView: View {
                 // Extra bottom padding so MiniPlayer doesn't cover content
                 .padding(.bottom, 80)
             }
-            .background(Color(.systemGroupedBackground).ignoresSafeArea())
+            .background(Color(uiColor: .systemGroupedBackground).ignoresSafeArea())
             .navigationTitle("Library")
         }
     }
@@ -94,7 +94,7 @@ struct LibraryRow: View {
 
             Image(systemName: "chevron.right")
                 .font(.system(size: 14, weight: .semibold))
-                .foregroundColor(Color(.tertiaryLabel))
+                .foregroundColor(Color(uiColor: .tertiaryLabel))
         }
         .padding(.horizontal, 16)
         .padding(.vertical, 14)
@@ -153,7 +153,7 @@ struct SongRowView: View {
         }
         .padding(.vertical, 4)
         .padding(.horizontal, 8)
-        .background(Color(.secondarySystemGroupedBackground))
+        .background(Color(uiColor: .secondarySystemGroupedBackground))
         .cornerRadius(8)
     }
 }

@@ -33,7 +33,7 @@ struct SearchView: View {
                 .padding(.top, 8)
                 .padding(.bottom, 80)
             }
-            .background(Color(.systemGroupedBackground).ignoresSafeArea())
+            .background(Color(uiColor: .systemGroupedBackground).ignoresSafeArea())
             .navigationTitle("Search")
             .searchable(text: $searchText, prompt: "Artists, Songs, Lyrics, and More")
         }
